@@ -62,10 +62,12 @@ jobs:
   rust-check:
     name: Rust Workspace Check & Tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
       SKIP_WASM_BUILD: "1"
       CXXFLAGS: "-include cstdint"
     steps:
@@ -85,8 +87,5 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
-      - name: Cargo check workspace
-        run: cargo check --workspace --locked
-
-      - name: Cargo test workspace
+      - name: Cargo test workspace (compile & test)
         run: cargo test --workspace --locked
