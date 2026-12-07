@@ -14,15 +14,15 @@ path = "src/main.rs"
 
 [dependencies]
 # Web framework
-axum        = { version = "0.7", features = ["macros"] }
-tower       = "0.4"
-tower-http  = { version = "0.5", features = ["cors", "trace"] }
+axum        = { version = "0.8", features = ["macros"] }
+tower       = "0.5"
+tower-http  = { version = "0.7", features = ["cors", "trace"] }
 
 # Async runtime
 tokio       = { version = "1", features = ["full"] }
 
 # Substrate client for state queries
-jsonrpsee   = { version = "0.22", features = ["ws-client", "http-client"] }
+jsonrpsee   = { version = "0.24", features = ["ws-client", "http-client"] }
 
 # SCALE decoding
 codec       = { package = "parity-scale-codec", version = "3.6", features = ["derive"] }
@@ -48,4 +48,4 @@ chrono = { version = "0.4", features = ["serde"] }
 anyhow = "1"
 
 # Hash verification
-blake2 = "0.10"
+blake2 = "0.11"
