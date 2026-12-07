@@ -2,7 +2,7 @@
   <img src="https://img.shields.io/badge/LEGAL--CHAIN-Substrate%20Blockchain-1a1a2e?style=for-the-badge&labelColor=0e1225&color=c9a84c" alt="Legal-Chain" />
 </p>
 
-<h1 align="center">⚖️ LEGAL-CHAIN — Sovereign Rust Blockchain</h1>
+<h1 align="center">LEGAL-CHAIN — Sovereign Rust Blockchain</h1>
 
 <p align="center">
   <strong>Integrity layer for legal evidence, document proof, approvals, chain-of-custody, audit events, identity-aware workflow enforcement, and matter-linked settlement.</strong>
@@ -13,21 +13,21 @@
   <img src="https://img.shields.io/badge/Substrate-polkadot--stable2409-e6007a?style=flat-square&logo=polkadot&logoColor=white" />
   <img src="https://img.shields.io/badge/Consensus-Aura%20%2B%20GRANDPA-4361ee?style=flat-square" />
   <img src="https://img.shields.io/badge/WASM-Forkless%20Upgrades-06d6a0?style=flat-square&logo=webassembly&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-BUSL--1.1-ef476f?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-06d6a0?style=flat-square" />
 </p>
 
 <p align="center">
-  <a href="#-architecture">Architecture</a> •
-  <a href="#-pallets">Pallets</a> •
-  <a href="#-build-phases">Build Phases</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-repository-layout">Repo Layout</a> •
-  <a href="#-documentation">Docs</a>
+  <a href="#architecture">Architecture</a> •
+  <a href="#pallets">Pallets</a> •
+  <a href="#build-phases">Build Phases</a> •
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#repository-layout">Repo Layout</a> •
+  <a href="#documentation">Docs</a>
 </p>
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The chain does **NOT** store raw privileged legal content. It stores **hashes, references, signatures, metadata, and workflow state** — ensuring cryptographic integrity without exposing sensitive data.
 
@@ -48,7 +48,7 @@ The chain does **NOT** store raw privileged legal content. It stores **hashes, r
 └──────────┬──────────────────────────────────────────────────────┘
            │  WebSocket RPC
 ┌──────────▼──────────────────────────────────────────────────────┐
-│  ⛓️  LEGAL-CHAIN NODE  (Substrate)                              │
+│  LEGAL-CHAIN NODE  (Substrate)                                    │
 │  ┌────────────────────────────────────────────────────────────┐ │
 │  │  RUNTIME (compiles to native + WASM)                       │ │
 │  │                                                            │ │
@@ -68,17 +68,17 @@ The chain does **NOT** store raw privileged legal content. It stores **hashes, r
 
 | Layer | Technology | Details |
 |:------|:-----------|:--------|
-| 🦀 **Language** | Rust | Edition 2021, toolchain 1.88.0 |
-| ⛓️ **Framework** | Polkadot SDK / Substrate | Tag `polkadot-stable2409` |
-| 🔐 **Consensus** | Aura + GRANDPA | Authority round + deterministic finality |
-| 📦 **Encoding** | SCALE codec | `parity-scale-codec` 3.6 |
-| 🧬 **Hashing** | Blake2-256 | For block, state, and content hashes |
-| 🧾 **Account Model** | MultiSignature | sr25519 accounts, `Balance = u128` |
-| 🌐 **WASM** | `wasm32-unknown-unknown` | Forkless runtime upgrades via `set_code` |
+| **Language** | Rust | Edition 2021, toolchain 1.88.0 |
+| **Framework** | Polkadot SDK / Substrate | Tag `polkadot-stable2409` |
+| **Consensus** | Aura + GRANDPA | Authority round + deterministic finality |
+| **Encoding** | SCALE codec | `parity-scale-codec` 3.6 |
+| **Hashing** | Blake2-256 | For block, state, and content hashes |
+| **Account Model** | MultiSignature | sr25519 accounts, `Balance = u128` |
+| **WASM** | `wasm32-unknown-unknown` | Forkless runtime upgrades via `set_code` |
 
 ---
 
-## 🧱 Pallets
+## Pallets
 
 ### Phase 1 — Chain Core (indices 10–13)
 
@@ -132,7 +132,7 @@ All pallets call `AuditHook::on_state_change()` on every mutation — ensuring a
 
 ---
 
-## 🔒 Security Invariants
+## Security Invariants
 
 | # | Invariant |
 |:-:|:----------|
@@ -145,20 +145,20 @@ All pallets call `AuditHook::on_state_change()` on every mutation — ensuring a
 
 ---
 
-## 📊 Build Phases
+## Build Phases
 
 | Phase | Scope | Status |
 |:-----:|:------|:------:|
-| **0** | Foundation — scaffold, docs, shared types | ✅ Complete |
-| **1** | Chain Core — node, runtime, matters / evidence / documents / audit | ✅ Complete |
-| **2** | Workflow — approvals, identities, access-control, agent-policy | ✅ Complete |
-| **3** | Data Services — indexer, explorer API, proof service | ✅ Complete |
-| **4** | Integration — TypeScript client, web SDK, proof bundles | 🔲 Planned |
-| **5** | Hardening — threat model, negative tests, runbooks, observability | 🔲 Planned |
+| **0** | Foundation — scaffold, docs, shared types | Complete |
+| **1** | Chain Core — node, runtime, matters / evidence / documents / audit | Complete |
+| **2** | Workflow — approvals, identities, access-control, agent-policy | Complete |
+| **3** | Data Services — indexer, explorer API, proof service | Complete |
+| **4** | Integration — TypeScript client, web SDK, proof bundles | Planned |
+| **5** | Hardening — threat model, negative tests, runbooks, observability | Planned |
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -192,58 +192,58 @@ cargo build --release
 
 ---
 
-## 📂 Repository Layout
+## Repository Layout
 
 ```
 legal-chain-core/
-├── node/                    # 🖥️  Substrate node binary
+├── node/                    # Substrate node binary
 │   └── src/
-│       ├── main.rs          #     Entry point
-│       ├── cli.rs           #     CLI definition
-│       ├── command.rs       #     Subcommand handlers
-│       ├── chain_spec.rs    #     Genesis configuration
-│       ├── service.rs       #     Full node service wiring
-│       └── rpc.rs           #     JSON-RPC extensions
+│       ├── main.rs          # Entry point
+│       ├── cli.rs           # CLI definition
+│       ├── command.rs       # Subcommand handlers
+│       ├── chain_spec.rs    # Genesis configuration
+│       ├── service.rs       # Full node service wiring
+│       └── rpc.rs           # JSON-RPC extensions
 │
-├── runtime/                 # 🧬  WASM + native runtime
-│   └── src/lib.rs           #     All pallet Config + construct_runtime!
+├── runtime/                 # WASM + native runtime
+│   └── src/lib.rs           # All pallet Config + construct_runtime!
 │
-├── pallets/                 # ⚖️  Custom FRAME pallets
-│   ├── matters/             #     Legal matter lifecycle
-│   ├── evidence/            #     Evidence vault + custody
-│   ├── documents/           #     Document proof + versioning
-│   ├── audit/               #     Immutable audit log
-│   ├── approvals/           #     Quorum-based approvals
-│   ├── identities/          #     Identity + role management
-│   ├── access-control/      #     Matter-scoped RBAC
-│   └── agent-policy/        #     AI agent policies + rate limits
+├── pallets/                 # Custom FRAME pallets
+│   ├── matters/             # Legal matter lifecycle
+│   ├── evidence/            # Evidence vault + custody
+│   ├── documents/           # Document proof + versioning
+│   ├── audit/               # Immutable audit log
+│   ├── approvals/           # Quorum-based approvals
+│   ├── identities/          # Identity + role management
+│   ├── access-control/      # Matter-scoped RBAC
+│   └── agent-policy/        # AI agent policies + rate limits
 │
-├── services/                # 🔌  Off-chain data services
-│   ├── indexer/             #     Block subscriber → Postgres ETL
-│   ├── explorer-api/        #     REST API (Axum) for indexed data
-│   └── proof-service/       #     Merkle proof & integrity verification
+├── services/                # Off-chain data services
+│   ├── indexer/             # Block subscriber -> Postgres ETL
+│   ├── explorer-api/        # REST API (Axum) for indexed data
+│   └── proof-service/       # Merkle proof & integrity verification
 │
-├── crates/                  # 📦  Shared libraries
-│   └── common-types/        #     Domain types, AuditHook trait
+├── crates/                  # Shared libraries
+│   └── common-types/        # Domain types, AuditHook trait
 │
-├── docs/                    # 📚  Architecture & operations docs
+├── docs/                    # Architecture & operations docs
 │   ├── ARCHITECTURE.md
 │   ├── STORAGE_MODEL.md
 │   ├── DECISIONS.md
 │   └── OPERATOR-SUMMARY.md
 │
-├── scripts/                 # 🔧  Bootstrap & automation
-├── Cargo.toml               #     Workspace root (14 members)
-├── Cargo.lock               #     Curated lockfile with pins
-├── rust-toolchain.toml      #     Rust 1.88.0 + wasm32 target
-├── Dockerfile               #     Multi-stage build (rust:1.88)
-├── docker-compose.yml       #     Local dev orchestration
-└── Makefile                 #     Common build targets
+├── scripts/                 # Bootstrap & automation
+├── Cargo.toml               # Workspace root (14 members)
+├── Cargo.lock               # Curated lockfile with pins
+├── rust-toolchain.toml      # Rust 1.88.0 + wasm32 target
+├── Dockerfile               # Multi-stage build (rust:1.88)
+├── docker-compose.yml       # Local dev orchestration
+└── Makefile                 # Common build targets
 ```
 
 ---
 
-## 📚 Documentation
+## Documentation
 
 | Document | Description |
 |:---------|:------------|
@@ -254,7 +254,7 @@ legal-chain-core/
 
 ---
 
-## 🔗 Related Repository
+## Related Repository
 
 | Repo | Branch | Contents |
 |:-----|:-------|:---------|
@@ -272,5 +272,5 @@ legal-chain-core/
 ---
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BUSL--1.1-Business%20Source%20License-ef476f?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-MIT-06d6a0?style=flat-square" />
 </p>

@@ -1,0 +1,91 @@
+name: Legal-Chain CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Secret Hygiene Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Scan tracked files for live secret patterns
+        run: |
+          if git grep -n -E "(sk_live_|pk_live_|ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|xai-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)" -- ':!.github/workflows/*'; then
+            echo "::error::Potential secret detected."
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)(\.env|\.dev\.vars)(\..*)?$' | grep -vE '\.(example|sample|template)$'; then
+            echo "::error::Committed .env or .dev.vars file detected."
+            exit 1
+          fi
+
+  docs-hygiene:
+    name: Docs & Governance Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify LICENSE, SECURITY.md, zero-emoji README, and clean paths
+        run: |
+          test -f LICENSE
+          test -f SECURITY.md
+          python3 - <<'EOF'
+          import pathlib, re, sys
+          readme = pathlib.Path("README.md").read_text(encoding="utf-8")
+          if re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", readme):
+              print("::error::README.md contains emoji characters")
+              sys.exit(1)
+          for p in pathlib.Path("docs").rglob("*.md"):
+              txt = p.read_text(encoding="utf-8")
+              if re.search(r"C:[\\/]+Users[\\/]+Kevan|/Users/kevan", txt, re.IGNORECASE):
+                  print(f"::error::{p} contains workstation path")
+                  sys.exit(1)
+          print("Docs hygiene checks passed.")
+          EOF
+
+  rust-check:
+    name: Rust Workspace Check & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+      SKIP_WASM_BUILD: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libclang-dev protobuf-compiler cmake
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.88.0
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Cargo check workspace
+        run: cargo check --workspace --locked
+
+      - name: Cargo test workspace
+        run: cargo test --workspace --locked

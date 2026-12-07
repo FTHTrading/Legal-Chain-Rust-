@@ -62,7 +62,7 @@ cargo build --release 2>&1 | Tee-Object -FilePath build.log
 .\target\release\legal-chain-node.exe --dev --tmp
 
 # Run with WSL2 (if native build has issues)
-wsl -- bash -c "cd /mnt/c/Users/Kevan/legal-chain-core && cargo build --release"
+wsl -- bash -c "cd ~/legal-chain-core && cargo build --release"
 ```
 
 ### Environment Variables

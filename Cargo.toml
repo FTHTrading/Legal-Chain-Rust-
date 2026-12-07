@@ -20,7 +20,7 @@ members = [
 [workspace.package]
 authors     = ["UNYKORN Legal Engineering <engineering@unykorn.org>"]
 edition     = "2021"
-license     = "BUSL-1.1"
+license     = "MIT"
 repository  = "https://github.com/FTHTrading/legal-chain-core"
 homepage    = "https://law.unykorn.org"
 
