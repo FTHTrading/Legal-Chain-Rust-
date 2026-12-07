@@ -20,7 +20,7 @@ tokio       = { version = "1", features = ["full"] }
 jsonrpsee   = { version = "0.22", features = ["ws-client", "http-client"] }
 
 # Database
-sqlx        = { version = "0.7", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid"] }
+sqlx        = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "uuid"] }
 
 # Substrate scale decoding (decode events / extrinsics off-chain)
 codec       = { package = "parity-scale-codec", version = "3.6", features = ["derive"] }
