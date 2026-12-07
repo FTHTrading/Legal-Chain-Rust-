@@ -67,6 +67,7 @@ jobs:
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: "0"
       SKIP_WASM_BUILD: "1"
+      CXXFLAGS: "-include cstdint"
     steps:
       - uses: actions/checkout@v4
         with:
