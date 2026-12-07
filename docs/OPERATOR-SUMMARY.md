@@ -18,10 +18,10 @@
 ### Legal Pallets (4 of 11 planned)
 | Pallet | Index | Description | Status |
 |--------|-------|-------------|--------|
-| `pallet-matters` | 10 | Legal matter lifecycle (CRUD, status transitions, jurisdiction, sensitivity) | ✅ Complete |
-| `pallet-evidence` | 11 | Evidence hash registration, verification, chain-of-custody tracking | ✅ Complete |
-| `pallet-documents` | 12 | Document versioning, supersession chains, filing readiness workflow | ✅ Complete |
-| `pallet-audit` | 13 | Durable audit event anchoring, cross-pallet `AuditHook` trait | ✅ Complete |
+| `pallet-matters` | 10 | Legal matter lifecycle (CRUD, status transitions, jurisdiction, sensitivity) | Complete |
+| `pallet-evidence` | 11 | Evidence hash registration, verification, chain-of-custody tracking | Complete |
+| `pallet-documents` | 12 | Document versioning, supersession chains, filing readiness workflow | Complete |
+| `pallet-audit` | 13 | Durable audit event anchoring, cross-pallet `AuditHook` trait | Complete |
 
 ### Infrastructure Pallets
 | Pallet | Index | Purpose |
@@ -93,7 +93,7 @@
 
 ```powershell
 # Windows — build and run dev node
-cd C:\Users\Kevan\legal-chain-core
+cd <REPO_ROOT>
 cargo build --release
 .\scripts\bootstrap-local.ps1
 
