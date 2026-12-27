@@ -1,7 +1,7 @@
 # Contributing to Legal-Chain
 
 Thank you for contributing to Legal-Chain. All contributions are governed by
-the [MIT License](LICENSE) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+the [LICENSE](LICENSE) and our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Architectural Invariants
 

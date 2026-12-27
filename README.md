@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Substrate-polkadot--stable2409-e6007a?style=flat-square&logo=polkadot&logoColor=white" />
   <img src="https://img.shields.io/badge/Consensus-Aura%20%2B%20GRANDPA-4361ee?style=flat-square" />
   <img src="https://img.shields.io/badge/WASM-Forkless%20Upgrades-06d6a0?style=flat-square&logo=webassembly&logoColor=white" />
-  <img src="https://img.shields.io/badge/License-MIT-06d6a0?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-all%20rights%20reserved-06d6a0?style=flat-square" />
 </p>
 
 <p align="center">
@@ -272,5 +272,5 @@ legal-chain-core/
 ---
 
 <p align="center">
-  <img src="https://img.shields.io/badge/License-MIT-06d6a0?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-all%20rights%20reserved-06d6a0?style=flat-square" />
 </p>
